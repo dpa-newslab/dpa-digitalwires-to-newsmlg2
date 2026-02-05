@@ -34,7 +34,7 @@ def convert_to_g2(
     For more details on how a newsmlg2 message is structured, have a look here
     https://www.iptc.org/std/NewsML-G2/2.32/specification/NewsML-G2-2.32-specification.html
     :param digitalwires: The parsed json representation of a digitalwires message.
-    :param templates: A path to a jinja templates folder conatining a file called
+    :param templates: A path to a jinja templates folder containing a file called
         `g2_tamplate.j2`.
     :param jinja_args: Optional arguments to pass to jinja2.Environment.
     :return: a list of newsmlg2 messages for each service
