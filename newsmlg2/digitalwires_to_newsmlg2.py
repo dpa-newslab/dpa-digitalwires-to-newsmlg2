@@ -14,8 +14,10 @@
 #  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
+from pathlib import Path
+
 import arrow
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import Environment, FileSystemLoader, PackageLoader
 
 from newsmlg2 import DigitalwiresModel
 from newsmlg2.builder.to_g2_converter import DwToG2Converter
@@ -26,7 +28,9 @@ def datetime_format(value, format="%H:%M %d-%m-%y"):
 
 
 def convert_to_g2(
-    digitalwires: dict, templates: str = "./newsmlg2/templates", jinja_args: dict = None
+    digitalwires: dict,
+    templates: str | Path | None = None,
+    jinja_args: dict | None = None,
 ) -> str:
     """This function takes the dict representation of a digitalwires message and creates
     a newmlg2 message.
@@ -35,11 +39,12 @@ def convert_to_g2(
     https://www.iptc.org/std/NewsML-G2/2.32/specification/NewsML-G2-2.32-specification.html
     :param digitalwires: The parsed json representation of a digitalwires message.
     :param templates: A path to a jinja templates folder containing a file called
-        `g2_tamplate.j2`.
+        `g2_template.j2`.
     :param jinja_args: Optional arguments to pass to jinja2.Environment.
     :return: a list of newsmlg2 messages for each service
     """
     dw_model = DigitalwiresModel(digitalwires)
+
     if jinja_args is None:
         jinja_args = {
             "lstrip_blocks": True,
@@ -47,8 +52,14 @@ def convert_to_g2(
             "keep_trailing_newline": False,
             "autoescape": True,
         }
+
+    if templates is None:
+        loader = PackageLoader("newsmlg2", "templates")
+    else:
+        loader = FileSystemLoader(str(templates))
+
     env = Environment(
-        loader=FileSystemLoader(templates),
+        loader=loader,
         **jinja_args,
     )
     env.filters["datetimeformat"] = datetime_format

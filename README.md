@@ -4,21 +4,26 @@ approximate [NewsML-G2](https://iptc.org/std/NewsML-G2/2.34/specification/NewsML
 
 This converter creates an **approximation** of the NewsML-G2 format because some information needed for a precise transformation may not be available in the dpa-digitalwires source data. Despite these limitations, the tool provides a practical solution for enhancing interoperability and workflow efficiency.
 
-## Getting started
+## Requirements
 
+- Python 3.14 or newer
+- [uv](https://docs.astral.sh/uv/) (for local development)
+
+## Installation as a package
+
+```bash
+pip install "git+https://github.com/dpa-newslab/dpa-digitalwires-to-newsmlg2.git"
 ```
-pipenv install "git+https://github.com/dpa-newslab/dpa-digitalwires-to-newsmlg2.git
+
+## Local development setup
+
+```bash
+git clone https://github.com/dpa-newslab/dpa-digitalwires-to-newsmlg2.git
+cd dpa-digitalwires-to-newsmlg2
+uv sync --group dev
 ```
 
-This setup was tested with:
-
-* =Python3.12
-
-Install requirements by calling:
-
-```
-pip install -r requirements.txt
-```
+## Usage
 
 ```python
 import newsmlg2
@@ -26,14 +31,21 @@ import json
 
 with open("path/to/digitalwires.json") as f:
     dw = json.load(f)
-    g2_messages = newsmlg2.convert_to_g2(dw)
+
+g2_messages = newsmlg2.convert_to_g2(dw)
 ```
 
 ## Tests
 
+```bash
+uv sync --group test
+uv run pytest
 ```
-pip install -r requirements-test.txt
-pytest -s tests
+
+## Build
+
+```bash
+uv build
 ```
 
 ## Limitations
@@ -44,6 +56,6 @@ pytest -s tests
 
 ## License
 
-Copyright 2025 dpa-IT Services GmbH
+Copyright 2026 dpa-IT Services GmbH
 
 Apache License, Version 2.0 - see `LICENSE` for details.

@@ -6,3 +6,7 @@ dist
 .idea
 .idea/*
 *__pycache__
+.DS_Store
+.vscode
+.devcontainer
+.claude
