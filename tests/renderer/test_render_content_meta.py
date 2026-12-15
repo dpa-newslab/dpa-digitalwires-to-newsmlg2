@@ -97,6 +97,26 @@ def test_render_genre():
     assert result["qcode"] == "dpatextgenre:26"
 
 
+def test_render_plain_subjects():
+    result = render_subjects(
+        dw_model=None,
+        extractors=[
+            lambda x: [
+                Category(
+                    category_type="dnltype:subject",
+                    name="Foo",
+                    qcode="apsubject:foo",
+                )
+            ]
+        ],
+    )
+
+    assert len(result) == 1
+    assert result[0]["type"] == "dpatype:subject"
+    assert result[0]["name"] == "Foo"
+    assert result[0]["qcode"] == "apsubject:foo"
+
+
 def test_render_dpasubjects():
     result = render_subjects(
         None,

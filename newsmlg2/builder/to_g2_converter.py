@@ -31,6 +31,7 @@ from newsmlg2.extractor.category_extractor import (
     get_genre,
     get_geo_subject,
     get_dpa_subjects,
+    get_subjects,
     get_scope,
     get_desk,
     get_keywords,
@@ -160,7 +161,7 @@ class DwToG2Converter(Converter):
             "contributors": render_contributor(dw_model, [get_contributor]),
             "genre": render_genre(dw_model, get_genre),
             "subjects": render_subjects(
-                dw_model, [get_desk, get_geo_subject, get_dpa_subjects]
+                dw_model, [get_desk, get_geo_subject, get_dpa_subjects, get_subjects]
             ),
             "audiences": render_audience(dw_model, [get_scope]),
             "language": get_language(dw_model),
@@ -177,7 +178,8 @@ class DwToG2Converter(Converter):
             "teaser": get_teaser(dw_model),
             "embargo_notice": get_embargo_notice(dw_model),
             "sluglines": render_slugline(
-                dw_model, [get_dpa_subjects, get_geo_subject, get_keywords]
+                dw_model,
+                [get_dpa_subjects, get_subjects, get_geo_subject, get_keywords],
             ),
             "article_html": (
                 render_article(dw_model, get_dateline, get_article)

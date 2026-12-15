@@ -30,6 +30,7 @@ from .category_extractor import (
     get_contributor,
     get_geo_subject,
     get_dpa_subjects,
+    get_subjects,
     get_scope,
     get_genre,
     get_desk,

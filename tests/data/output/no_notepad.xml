@@ -79,6 +79,45 @@
                     <subject qcode="apgeo:661f3a687d5b100482a7c076b8e3055c" type="cpnat:geoArea">
                             <name>India</name>
                     </subject>
+                    <subject qcode="apcategorycode:f" type="dpatype:subject">
+                            <name>f</name>
+                    </subject>
+                    <subject qcode="apcategorycode:i" type="dpatype:subject">
+                            <name>i</name>
+                    </subject>
+                    <subject qcode="apsubject:bb2d2c5f441a452cb24bb511a2ab5eea" type="dpatype:subject">
+                            <name>World news</name>
+                    </subject>
+                    <subject qcode="apsubject:f25af2d07e4e100484f5df092526b43e" type="dpatype:subject">
+                            <name>General news</name>
+                    </subject>
+                    <subject qcode="apsubject:8783d248894710048286ba0a2b2ca13e" type="dpatype:subject">
+                            <name>Climate and environment</name>
+                    </subject>
+                    <subject qcode="apsubject:c8e409f8858510048872ff2260dd383e" type="dpatype:subject">
+                            <name>Business</name>
+                    </subject>
+                    <subject qcode="apsubject:86aad5207dac100488ecba7fa5283c3e" type="dpatype:subject">
+                            <name>Politics</name>
+                    </subject>
+                    <subject qcode="apsubject:70613b38899b10048dccd56c852d093e" type="dpatype:subject">
+                            <name>Corporate crime</name>
+                    </subject>
+                    <subject qcode="apsubject:60a31c1888f91004804d8503ef5018bd" type="dpatype:subject">
+                            <name>Financial markets</name>
+                    </subject>
+                    <subject qcode="apsubject:c8e409f8858510048872ff2260dd383e" type="dpatype:subject">
+                            <name>Business</name>
+                    </subject>
+                    <subject qcode="apsubject:5235a7a088e910048f29f8851349f9bd" type="dpatype:subject">
+                            <name>Stocks and bonds</name>
+                    </subject>
+                    <subject qcode="apsubject:9c0bd01cd7c84527bad1319c99abb3ea" type="dpatype:subject">
+                            <name>Bribery</name>
+                    </subject>
+                    <subject qcode="apsubject:190245e5bb61478b8771dd1f86cbf424" type="dpatype:subject">
+                            <name>Indictments</name>
+                    </subject>
 
                 
                 <keyword >adani india bribery tycoon modi</keyword>
@@ -104,6 +143,32 @@
                             <time class="publicationDate"
                                   data-datetime="2024-11-21T11:13:20+01:00">21.11.2024 11:13</time>
                                 <ul class="slugline">
+                                        <li class="subject"
+                                            data-qcode="apcategorycode:f">f</li>
+                                        <li class="subject"
+                                            data-qcode="apcategorycode:i">i</li>
+                                        <li class="subject"
+                                            data-qcode="apsubject:bb2d2c5f441a452cb24bb511a2ab5eea">World news</li>
+                                        <li class="subject"
+                                            data-qcode="apsubject:f25af2d07e4e100484f5df092526b43e">General news</li>
+                                        <li class="subject"
+                                            data-qcode="apsubject:8783d248894710048286ba0a2b2ca13e">Climate and environment</li>
+                                        <li class="subject"
+                                            data-qcode="apsubject:c8e409f8858510048872ff2260dd383e">Business</li>
+                                        <li class="subject"
+                                            data-qcode="apsubject:86aad5207dac100488ecba7fa5283c3e">Politics</li>
+                                        <li class="subject"
+                                            data-qcode="apsubject:70613b38899b10048dccd56c852d093e">Corporate crime</li>
+                                        <li class="subject"
+                                            data-qcode="apsubject:60a31c1888f91004804d8503ef5018bd">Financial markets</li>
+                                        <li class="subject"
+                                            data-qcode="apsubject:c8e409f8858510048872ff2260dd383e">Business</li>
+                                        <li class="subject"
+                                            data-qcode="apsubject:5235a7a088e910048f29f8851349f9bd">Stocks and bonds</li>
+                                        <li class="subject"
+                                            data-qcode="apsubject:9c0bd01cd7c84527bad1319c99abb3ea">Bribery</li>
+                                        <li class="subject"
+                                            data-qcode="apsubject:190245e5bb61478b8771dd1f86cbf424">Indictments</li>
                                         <li class="geo"
                                             data-qcode="apgeo:9d9760d07ec110048d15df092526b43e">Mumbai</li>
                                         <li class="geo"

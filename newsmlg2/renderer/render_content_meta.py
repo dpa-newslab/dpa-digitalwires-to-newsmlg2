@@ -220,6 +220,7 @@ def _map_subj_type(subj_type: str) -> Union[str, None]:
         return None
     classes = {
         "dnltype:dpasubject": "dpatype:dpasubject",
+        "dnltype:subject": "dpatype:subject",
         "dnltype:geosubject": "cpnat:geoArea",
         "dnltype:desk": "dpatype:category",
     }

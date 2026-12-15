@@ -38,6 +38,48 @@ def test_render_article():
     )
 
 
+def test_render_article_keeps_children_of_first_paragraph():
+    result = render_article(
+        None,
+        lambda c: "Hamburg (dpa) - ",
+        lambda c: '<section class="main"><p>Erste Zeile<br/>zweite <strong>Zeile</strong></p><p>Absatz 2<br/>Rest 2</p></section>',
+    )
+
+    assert result is not None
+    assert len(result) == 2
+    assert (
+        result[0]
+        == '<p><span class="dateline">Hamburg <span class="credit">(dpa)</span> - </span>Erste Zeile<br />zweite <strong>Zeile</strong></p>'
+    )
+    assert result[1] == "<p>Absatz 2<br />Rest 2</p>"
+
+
+def test_render_article_dateline_skips_heading():
+    result = render_article(
+        None,
+        lambda c: "Hamburg (dpa) - ",
+        lambda c: '<section class="main"><h2>Überschrift</h2><p>Lorem ipsum</p></section>',
+    )
+
+    assert result is not None
+    assert len(result) == 2
+    assert result[0] == "<h2>Überschrift</h2>"
+    assert (
+        result[1]
+        == '<p><span class="dateline">Hamburg <span class="credit">(dpa)</span> - </span>Lorem ipsum</p>'
+    )
+
+
+def test_render_article_dateline_without_paragraph():
+    result = render_article(
+        None,
+        lambda c: "Hamburg (dpa) - ",
+        lambda c: '<section class="main"><h2>Überschrift</h2></section>',
+    )
+
+    assert result == ["<h2>Überschrift</h2>"]
+
+
 def test_render_article_has_dateline():
     result = render_article(
         None,
@@ -95,6 +137,26 @@ def test_render_infobox_none():
     )
 
     assert result is None
+
+
+def test_render_slugline_plain_subject():
+    result = render_slugline(
+        dw_model=None,
+        extractors=[
+            lambda x: [
+                Category(
+                    category_type="dnltype:subject",
+                    name="Foo",
+                    qcode="apsubject:foo",
+                )
+            ]
+        ],
+    )
+
+    assert len(result) == 1
+    assert result[0]["kind"] == "subject"
+    assert result[0]["name"] == "Foo"
+    assert result[0]["qcode"] == "apsubject:foo"
 
 
 def test_render_slugline_subject():

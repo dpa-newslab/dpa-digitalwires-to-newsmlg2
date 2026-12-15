@@ -41,6 +41,18 @@ def get_dpa_subjects(dw_model: DigitalwiresModel) -> list[Category]:
     )
 
 
+def get_subjects(dw_model: DigitalwiresModel) -> list[Category]:
+    """Returns all subjects from the categories given by ``"type":
+    "dnltype:subject"``.
+
+    :param dw_model: A model of the digitalwires message.
+    :return: A list of category objects containing subjects from the categories.
+    """
+    return dw_model.category_items(
+        cat_type="dnltype:subject", attrs=["type", "name", "qcode", "rank"]
+    )
+
+
 def get_geo_subject(dw_model: DigitalwiresModel) -> list[Category]:
     """Returns all geo subjects from the categories given by ``"type":
     "dnltype:geosubject"``.

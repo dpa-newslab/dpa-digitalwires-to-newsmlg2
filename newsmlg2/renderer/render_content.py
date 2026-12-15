@@ -35,7 +35,7 @@ def render_slugline(
     """
 
     def map_kind(type_qcode: str) -> str:
-        if "dnltype:dpasubject" == type_qcode:
+        if type_qcode in ("dnltype:dpasubject", "dnltype:subject"):
             return "subject"
         elif "dnltype:geosubject" == type_qcode:
             return "geo"
@@ -109,7 +109,8 @@ def render_article(
 
 
 def insert_dateline(dateline, section):
-    if len(section) <= 0:
+    first = section.find("p")
+    if first is None:
         return
 
     dateline_ele = ETree.Element("span", attrib={"class": "dateline"})
@@ -122,10 +123,9 @@ def insert_dateline(dateline, section):
     credit_elem.text = credit
     credit_elem.tail = " - "
     dateline_ele.append(credit_elem)
-    dateline_ele.tail = section[0].text
-    new_p = ETree.Element("p")
-    new_p.append(dateline_ele)
-    section[0] = new_p
+    dateline_ele.tail = first.text
+    first.text = None
+    first.insert(0, dateline_ele)
 
 
 def render_remote_content(

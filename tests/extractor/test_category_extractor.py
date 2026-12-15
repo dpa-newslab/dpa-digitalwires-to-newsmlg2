@@ -20,6 +20,7 @@ import logging
 from newsmlg2 import DigitalwiresModel
 from newsmlg2.extractor.category_extractor import (
     get_dpa_subjects,
+    get_subjects,
     get_geo_subject,
     get_genre,
     get_services,
@@ -52,6 +53,7 @@ def test_desk_extractor(test_data_json):
 
 
 def test_dpa_subject_extractor(test_data_json):
+    found = 0
     for filename, file in test_data_json.items():
         dw = file
         dw_model = DigitalwiresModel(dw)
@@ -59,15 +61,37 @@ def test_dpa_subject_extractor(test_data_json):
 
         logger.info(result)
         assert result is not None
+        found += len(result)
         for subject in result:
             assert type(subject) is Category
             assert subject.qcode is not None or subject.name is not None
             assert subject.category_type.count(":") > 0
             assert subject.category_type == "dnltype:dpasubject"
             assert subject.qcode.count(":") > 0
+    assert found > 0
+
+
+def test_subject_extractor(test_data_json):
+    found = 0
+    for filename, file in test_data_json.items():
+        dw = file
+        dw_model = DigitalwiresModel(dw)
+        result = get_subjects(dw_model)
+
+        logger.info(result)
+        assert result is not None
+        found += len(result)
+        for subject in result:
+            assert type(subject) is Category
+            assert subject.qcode is not None or subject.name is not None
+            assert subject.category_type == "dnltype:subject"
+            assert subject.qcode.count(":") > 0
+        assert set(result).isdisjoint(get_dpa_subjects(dw_model))
+    assert found > 0
 
 
 def test_geo_subject_extractor(test_data_json):
+    found = 0
     for filename, file in test_data_json.items():
         dw = file
         dw_model = DigitalwiresModel(dw)
@@ -75,12 +99,14 @@ def test_geo_subject_extractor(test_data_json):
 
         logger.info(result)
         assert result is not None
+        found += len(result)
         for subject in result:
             assert type(subject) is Category
             assert subject.qcode is not None or subject.name is not None
             assert subject.category_type.count(":") > 0
             assert subject.category_type == "dnltype:geosubject"
             assert subject.qcode.count(":") > 0
+    assert found > 0
 
 
 def test_dpa_and_geo_subject_extractor_are_disjoint(test_data_json):
